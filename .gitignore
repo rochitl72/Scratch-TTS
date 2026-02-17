@@ -4,3 +4,14 @@
 # Python
 __pycache__/
 *.pyc
+
+# Pipeline temp files (created during run, cleaned up after)
+.req*.json
+.resp*.json
+.pipeline_result_*.txt
+
+# Generated / runtime (user creates via setup)
+data/data.db
+intent.json
+resolved_intent.json
+logs/pipeline_log.jsonl

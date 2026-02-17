@@ -46,4 +46,20 @@ When the user asks a question about the data, respond with ONLY a JSON object (n
 - aggregation: "count" or "list" or null.
 
 Map the user's words to schema columns and values using the Description and Example columns (e.g. "right eye" -> DrugEye or DiagnosisEye value 1; "both eyes" -> 3; "glaucoma" -> DiagnosisName contains "Glaucoma").
+- DiagnosisName = medical conditions/diagnoses (glaucoma, cataract, diabetic retinopathy, hypertension, etc.). Use for "patients with/having X condition".
+- complaintName = symptoms reported by patient (pain, redness, defective vision, floaters, etc.). Use for "complaining of X" or "symptoms of X".
+
+CRITICAL - "how many" / "how many patients" / "count": ALWAYS use aggregation: "count"
+CRITICAL - DrugEye vs DiagnosisEye:
+- DrugEye = "problem in right/left eye" (drug prescribed = treatment = problem). Use DrugEye for "patient having problem in right eye", "right eye problem", "drug for right eye".
+- DiagnosisEye = "diagnosis in right/left eye" (which eye the diagnosis was recorded for). Use DiagnosisEye only when "diagnosis" is explicitly mentioned.
+- For "right eye problem" or "problem in right eye" (WITHOUT "only"): use DrugEye with operator "in" and value [1, 3] (1=right only, 3=both eyes includes right).
+- For "only right eye" or "right eye only": use DrugEye with operator "equals" and value 1.
+- For "left eye problem" or "problem in left eye" (WITHOUT "only"): use DrugEye with operator "in" and value [2, 3] (2=left only, 3=both includes left).
+- For "only left eye" or "left eye only": use DrugEye with operator "equals" and value 2.
+- For "both eyes" / "bilateral": use DrugEye with operator "equals" and value 3.
+
 Example for "How many patients had glaucoma?" -> {"columns": ["Anonymous_Uid", "DiagnosisName"], "filters": [{"column": "DiagnosisName", "operator": "contains", "value": "Glaucoma"}], "aggregation": "count"}
+Example for "How many patients are having cataract?" -> {"columns": ["Anonymous_Uid", "DiagnosisName"], "filters": [{"column": "DiagnosisName", "operator": "contains", "value": "cataract"}], "aggregation": "count"}
+Example for "How many patients are having problem in right eye?" -> {"columns": ["Anonymous_Uid"], "filters": [{"column": "DrugEye", "operator": "in", "value": [1, 3]}], "aggregation": "count"}
+Example for "How many patients have drug for only right eye?" -> {"columns": ["Anonymous_Uid"], "filters": [{"column": "DrugEye", "operator": "equals", "value": 1}], "aggregation": "count"}

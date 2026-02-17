@@ -1,1 +1,0 @@
-{"columns":["Anonymous_Uid","DiagnosisName"],"filters":[{"column":"DiagnosisName","operator":"contains","value":"Cataract"}],"aggregation":"count"}

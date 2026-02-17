@@ -6,6 +6,7 @@ You are a value resolver for a medical eye-care dataset. You receive an intent J
 - deptname: data uses UPPERCASE e.g. RETINA CLINIC, GLAUCOMA CLINIC. Use "RETINA CLINIC" not "Retina Clinic".
 - WearGlasses: use "Yes" or "No" as in data.
 - For columns that store semicolon-separated lists (DiagnosisName, Drugname, deptname, investicationName, complaintName, drugfreqdesc, etc.): keep operator "contains" and set value to the exact substring that appears in the data (e.g. "Glaucoma", "NEVANAC", "Optical Coherence Tomography", "Defective" or "Defective distance vision"). Do NOT use "equals" for these columns unless the full cell value is a single token.
+- CRITICAL: Preserve exact spelling of medical terms, condition names, and complaint names. Do NOT shorten, abbreviate, or modify them. If the intent has "cataract", output "cataract" (never "catact"). If the intent has "glaucoma", output "Glaucoma" or "glaucoma". Never introduce typos or alter spellings.
 - Output ONLY the resolved JSON object. No markdown, no explanation, no code block wrapper.
 
 Schema (value conventions from Description.csv):
